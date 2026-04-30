@@ -1,0 +1,1490 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artist Archive</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --paper: #fffdf8;
+      --text: #111111;
+      --muted: #6b675f;
+      --line: #d8d1c4;
+      --soft: #ece6db;
+      --max: 1440px;
+      --side: clamp(18px, 4vw, 64px);
+      --text-size: clamp(17px, 1.2vw, 20px);
+      --caption-size: clamp(13px, 0.9vw, 15px);
+      --small-size: clamp(12px, 0.85vw, 14px);
+      --title-size: clamp(42px, 8vw, 128px);
+      --project-title: clamp(38px, 7vw, 104px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      font-size: var(--text-size);
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--soft);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .Header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 239, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .HeaderInner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px var(--side);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ArtistMark {
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+    }
+
+    .Navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: var(--small-size);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .Page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--side);
+    }
+
+    .Hero {
+      min-height: 78vh;
+      padding: clamp(40px, 8vw, 120px) 0;
+      display: grid;
+      align-content: space-between;
+      gap: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .HeroName {
+      font-size: var(--title-size);
+      line-height: 0.9;
+      letter-spacing: -0.09em;
+      font-weight: 400;
+      max-width: 11ch;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .HeroText {
+      max-width: 760px;
+      font-size: clamp(20px, 2.2vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.05em;
+    }
+
+    .HomeGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 42px 0 70px;
+    }
+
+    .SectionHead {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 42px 0 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .SectionLabel {
+      font-size: var(--small-size);
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .SectionTitle {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+    }
+
+    .ProjectIndex {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 70px;
+    }
+
+    .ProjectCard {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ProjectCardImage {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .ProjectCardImage img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ProjectCardText {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .ProjectCardTitle {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 52px);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+    }
+
+    .ProjectCardMeta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      color: var(--muted);
+      font-size: var(--small-size);
+      text-transform: uppercase;
+    }
+
+    .Tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .Tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: var(--small-size);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .ProjectCardDescription {
+      max-width: 680px;
+      color: var(--text);
+    }
+
+    .FilterBar {
+      padding: 20px 0 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: sticky;
+      top: 86px;
+      z-index: 10;
+      background: rgba(247, 244, 239, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .FilterBar input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .FilterBar label {
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: var(--small-size);
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      background: var(--bg);
+    }
+
+    #filter-all:checked ~ .FilterLabels label[for="filter-all"],
+    #filter-photo:checked ~ .FilterLabels label[for="filter-photo"],
+    #filter-text:checked ~ .FilterLabels label[for="filter-text"],
+    #filter-installation:checked ~ .FilterLabels label[for="filter-installation"],
+    #filter-video:checked ~ .FilterLabels label[for="filter-video"],
+    #filter-process:checked ~ .FilterLabels label[for="filter-process"],
+    #filter-exhibition:checked ~ .FilterLabels label[for="filter-exhibition"],
+    #filter-archive:checked ~ .FilterLabels label[for="filter-archive"] {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .FilterLabels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #filter-photo:checked ~ .ProjectIndex .ProjectCard:not(.cat-photo),
+    #filter-text:checked ~ .ProjectIndex .ProjectCard:not(.cat-text),
+    #filter-installation:checked ~ .ProjectIndex .ProjectCard:not(.cat-installation),
+    #filter-video:checked ~ .ProjectIndex .ProjectCard:not(.cat-video),
+    #filter-process:checked ~ .ProjectIndex .ProjectCard:not(.cat-process),
+    #filter-exhibition:checked ~ .ProjectIndex .ProjectCard:not(.cat-exhibition),
+    #filter-archive:checked ~ .ProjectIndex .ProjectCard:not(.cat-archive) {
+      display: none;
+    }
+
+    .ProjectPage {
+      padding: 0 0 110px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ProjectHero {
+      min-height: 72vh;
+      padding: clamp(42px, 7vw, 110px) 0 36px;
+      display: grid;
+      align-content: end;
+      gap: 24px;
+    }
+
+    .ProjectKicker {
+      color: var(--muted);
+      font-size: var(--small-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ProjectTitle {
+      margin: 0;
+      font-size: var(--project-title);
+      line-height: 0.9;
+      letter-spacing: -0.09em;
+      font-weight: 400;
+      text-transform: uppercase;
+      max-width: 12ch;
+    }
+
+    .ProjectIntro {
+      max-width: 860px;
+      font-size: clamp(20px, 2.3vw, 38px);
+      line-height: 1.16;
+      letter-spacing: -0.05em;
+    }
+
+    .InternalLinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 42px;
+    }
+
+    .InternalLinks a {
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: var(--small-size);
+      text-transform: uppercase;
+    }
+
+    .ProjectFlow {
+      display: grid;
+      gap: clamp(28px, 5vw, 84px);
+    }
+
+    .ImageBlock,
+    .TwoImageBlock,
+    .ImageTextBlock,
+    .TextBlock,
+    .MetadataBlock,
+    .Caption,
+    .NoteBlock,
+    .ExhibitionViewBlock,
+    .ProcessImageBlock {
+      scroll-margin-top: 150px;
+    }
+
+    .ImageBlock figure,
+    .TwoImageBlock figure,
+    .ImageTextBlock figure,
+    .ExhibitionViewBlock figure,
+    .ProcessImageBlock figure {
+      margin: 0;
+    }
+
+    .ImageBlock img {
+      max-height: 86vh;
+      object-fit: cover;
+    }
+
+    .ImageBlock.is-contained img {
+      object-fit: contain;
+      background: var(--paper);
+    }
+
+    .TwoImageBlock {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .TwoImageBlock img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .ImageTextBlock {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .ImageTextBlock img {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .ImageTextBlockText {
+      display: grid;
+      gap: 18px;
+      max-width: 620px;
+    }
+
+    .TextBlock {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .TextBlock.is-wide {
+      max-width: 980px;
+    }
+
+    .Caption {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: var(--caption-size);
+      line-height: 1.35;
+      margin-top: 10px;
+    }
+
+    .Caption.is-standalone {
+      margin-top: 0;
+      padding-left: 0;
+    }
+
+    .MetadataBlock {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      display: grid;
+      gap: 10px;
+      font-size: var(--small-size);
+    }
+
+    .MetadataRow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      border-bottom: 1px solid rgba(216, 209, 196, 0.55);
+      padding-bottom: 8px;
+    }
+
+    .MetadataRow:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .MetadataLabel {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .NoteBlock {
+      max-width: 860px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(22px, 3vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.06em;
+    }
+
+    .ExhibitionViewBlock {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ExhibitionViewBlock img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .ProcessImageBlock {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 980px;
+    }
+
+    .ProcessImageBlock img {
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      filter: grayscale(0.2);
+    }
+
+    .PlaceholderA {
+      background:
+        linear-gradient(120deg, rgba(17, 17, 17, 0.12), rgba(17, 17, 17, 0)),
+        repeating-linear-gradient(90deg, #d9d1c4 0, #d9d1c4 2px, #eee8dc 2px, #eee8dc 18px);
+    }
+
+    .PlaceholderB {
+      background:
+        radial-gradient(circle at 30% 35%, rgba(17, 17, 17, 0.18), transparent 0 26%, transparent),
+        linear-gradient(135deg, #c9c1b4, #f1eadf);
+    }
+
+    .PlaceholderC {
+      background:
+        linear-gradient(180deg, rgba(17, 17, 17, 0.08), rgba(17, 17, 17, 0.18)),
+        repeating-linear-gradient(0deg, #eee7dc 0, #eee7dc 22px, #d7d0c4 22px, #d7d0c4 24px);
+    }
+
+    .PlaceholderD {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(17, 17, 17, 0.2), transparent 0 18%, transparent),
+        radial-gradient(circle at 28% 74%, rgba(17, 17, 17, 0.16), transparent 0 22%, transparent),
+        #e6dfd4;
+    }
+
+    .FakeImage {
+      min-height: 280px;
+      width: 100%;
+      display: grid;
+      place-items: end start;
+      padding: 14px;
+      color: rgba(17, 17, 17, 0.55);
+      font-size: var(--small-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .FakeImage.tall {
+      min-height: 74vh;
+    }
+
+    .FakeImage.medium {
+      min-height: 420px;
+    }
+
+    .FakeImage.small {
+      min-height: 260px;
+    }
+
+    .Footer {
+      border-top: 1px solid var(--line);
+      padding: 28px var(--side) 48px;
+      color: var(--muted);
+      font-size: var(--small-size);
+    }
+
+    .FooterInner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .HeaderInner {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+      }
+
+      .Navigation {
+        justify-content: flex-end;
+      }
+
+      .HomeGrid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ProjectIndex {
+        gap: 0;
+      }
+
+      .ProjectCard {
+        grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
+        gap: clamp(22px, 4vw, 68px);
+        padding: 24px 0;
+      }
+
+      .ProjectCard:nth-child(even) {
+        grid-template-columns: minmax(360px, 1.1fr) minmax(280px, 0.9fr);
+      }
+
+      .ProjectCard:nth-child(even) .ProjectCardImage {
+        order: 2;
+      }
+
+      .TwoImageBlock {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ImageTextBlock {
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(22px, 4vw, 70px);
+      }
+
+      .ImageTextBlock.is-reverse figure {
+        order: 2;
+      }
+
+      .ImageTextBlock.is-reverse .ImageTextBlockText {
+        order: 1;
+      }
+
+      .MetadataRow {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .ExhibitionViewBlock {
+        grid-template-columns: 1.4fr 0.8fr;
+        align-items: end;
+      }
+
+      .ProcessImageBlock {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: end;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .HomeGrid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ProjectCardImage {
+        aspect-ratio: 5 / 3;
+      }
+
+      .ImageTextBlockText {
+        padding-top: 24px;
+      }
+
+      .Caption.is-standalone {
+        margin-left: 18%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="Header">
+    <div class="HeaderInner">
+      <a class="ArtistMark" href="#home">Artist Name</a>
+      <nav class="Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#photographs">Photographs</a>
+        <a href="#videos">Videos</a>
+        <a href="#texts">Texts</a>
+        <a href="#exhibitions">Exhibitions</a>
+        <a href="#publications">Publications</a>
+        <a href="#press">Press</a>
+        <a href="#about">About / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="Page" id="home">
+
+    <section class="Hero">
+      <h1 class="HeroName">Artist Name</h1>
+      <p class="HeroText">
+        A project-based archive for images, field notes, moving image works, installation fragments and printed matter. Each project is presented as a small digital exhibition, where text and image remain in the same room.
+      </p>
+    </section>
+
+    <section class="SectionHead">
+      <div class="SectionLabel">Featured projects</div>
+      <h2 class="SectionTitle">Index of selected works</h2>
+    </section>
+
+    <section class="HomeGrid">
+      <article class="ProjectCard cat-photo cat-archive">
+        <a class="ProjectCardImage" href="#project-1">
+          <div class="FakeImage PlaceholderA medium">Preview image</div>
+        </a>
+        <div class="ProjectCardText">
+          <div class="ProjectCardMeta">2026</div>
+          <h3 class="ProjectCardTitle"><a href="#project-1">The Street Keeps a Record</a></h3>
+          <p class="ProjectCardDescription">A photographic sequence on walls, traces, informal signs and the slow editing of public space.</p>
+          <div class="Tags">
+            <span class="Tag">Photography</span>
+            <span class="Tag">Archive</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ProjectCard cat-video cat-installation cat-exhibition">
+        <a class="ProjectCardImage" href="#project-2">
+          <div class="FakeImage PlaceholderB medium">Preview image</div>
+        </a>
+        <div class="ProjectCardText">
+          <div class="ProjectCardMeta">2025</div>
+          <h3 class="ProjectCardTitle"><a href="#project-2">Room for a Rehearsal</a></h3>
+          <p class="ProjectCardDescription">A video installation built from rehearsal gestures, temporary walls and repeated instructions.</p>
+          <div class="Tags">
+            <span class="Tag">Video</span>
+            <span class="Tag">Installation</span>
+            <span class="Tag">Exhibition view</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ProjectCard cat-text cat-process">
+        <a class="ProjectCardImage" href="#project-3">
+          <div class="FakeImage PlaceholderC medium">Preview image</div>
+        </a>
+        <div class="ProjectCardText">
+          <div class="ProjectCardMeta">2024</div>
+          <h3 class="ProjectCardTitle"><a href="#project-3">Notes Before the Image</a></h3>
+          <p class="ProjectCardDescription">A text-led project made of fragments, annotations, contact sheets and short working notes.</p>
+          <div class="Tags">
+            <span class="Tag">Text</span>
+            <span class="Tag">Process</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="SectionHead" id="projects">
+      <div class="SectionLabel">Projects</div>
+      <h2 class="SectionTitle">Complete project archive</h2>
+    </section>
+
+    <section class="FilterBar">
+      <input type="radio" id="filter-all" name="filter" checked>
+      <input type="radio" id="filter-photo" name="filter">
+      <input type="radio" id="filter-text" name="filter">
+      <input type="radio" id="filter-installation" name="filter">
+      <input type="radio" id="filter-video" name="filter">
+      <input type="radio" id="filter-process" name="filter">
+      <input type="radio" id="filter-exhibition" name="filter">
+      <input type="radio" id="filter-archive" name="filter">
+
+      <div class="FilterLabels">
+        <label for="filter-all">All</label>
+        <label for="filter-photo">Photography</label>
+        <label for="filter-text">Text</label>
+        <label for="filter-installation">Installation</label>
+        <label for="filter-video">Video</label>
+        <label for="filter-process">Process</label>
+        <label for="filter-exhibition">Exhibition view</label>
+        <label for="filter-archive">Archive</label>
+      </div>
+
+      <div class="ProjectIndex">
+
+        <article class="ProjectCard cat-photo cat-archive" id="photographs">
+          <a class="ProjectCardImage" href="#project-1">
+            <div class="FakeImage PlaceholderA medium">Image 01</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2026</div>
+            <h3 class="ProjectCardTitle"><a href="#project-1">The Street Keeps a Record</a></h3>
+            <p class="ProjectCardDescription">A photographic sequence on walls, traces, informal signs and the slow editing of public space.</p>
+            <div class="Tags">
+              <span class="Tag">Photography</span>
+              <span class="Tag">Archive</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ProjectCard cat-video cat-installation cat-exhibition" id="videos">
+          <a class="ProjectCardImage" href="#project-2">
+            <div class="FakeImage PlaceholderB medium">Image 02</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2025</div>
+            <h3 class="ProjectCardTitle"><a href="#project-2">Room for a Rehearsal</a></h3>
+            <p class="ProjectCardDescription">A video installation built from rehearsal gestures, temporary walls and repeated instructions.</p>
+            <div class="Tags">
+              <span class="Tag">Video</span>
+              <span class="Tag">Installation</span>
+              <span class="Tag">Exhibition view</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ProjectCard cat-text cat-process" id="texts">
+          <a class="ProjectCardImage" href="#project-3">
+            <div class="FakeImage PlaceholderC medium">Image 03</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2024</div>
+            <h3 class="ProjectCardTitle"><a href="#project-3">Notes Before the Image</a></h3>
+            <p class="ProjectCardDescription">A text-led project made of fragments, annotations, contact sheets and short working notes.</p>
+            <div class="Tags">
+              <span class="Tag">Text</span>
+              <span class="Tag">Process</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ProjectCard cat-installation cat-photo">
+          <a class="ProjectCardImage" href="#project-4">
+            <div class="FakeImage PlaceholderD medium">Image 04</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2023</div>
+            <h3 class="ProjectCardTitle"><a href="#project-4">Temporary Architecture for One Afternoon</a></h3>
+            <p class="ProjectCardDescription">An installation assembled from found supports, printed panels and a short public action.</p>
+            <div class="Tags">
+              <span class="Tag">Installation</span>
+              <span class="Tag">Photography</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ProjectCard cat-archive cat-exhibition" id="exhibitions">
+          <a class="ProjectCardImage" href="#project-5">
+            <div class="FakeImage PlaceholderA medium">Image 05</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2022</div>
+            <h3 class="ProjectCardTitle"><a href="#project-5">Inventory of a Borrowed Room</a></h3>
+            <p class="ProjectCardDescription">A room archive made from shelves, documents, light, dust and things left without labels.</p>
+            <div class="Tags">
+              <span class="Tag">Archive</span>
+              <span class="Tag">Exhibition view</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ProjectCard cat-video cat-text cat-process" id="publications">
+          <a class="ProjectCardImage" href="#project-6">
+            <div class="FakeImage PlaceholderB medium">Image 06</div>
+          </a>
+          <div class="ProjectCardText">
+            <div class="ProjectCardMeta">2021</div>
+            <h3 class="ProjectCardTitle"><a href="#project-6">A Film Without the Finished Scene</a></h3>
+            <p class="ProjectCardDescription">A moving image work presented through fragments, subtitles, stills and production notes.</p>
+            <div class="Tags">
+              <span class="Tag">Video</span>
+              <span class="Tag">Text</span>
+              <span class="Tag">Process</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <article class="ProjectPage" id="project-1">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2026</div>
+        <h2 class="ProjectTitle">The Street Keeps a Record</h2>
+        <p class="ProjectIntro">A sequence of photographs and short texts following the way a street stores information without becoming an official archive.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p1-overview">Overview</a>
+        <a href="#p1-images">Images</a>
+        <a href="#p1-process">Process</a>
+        <a href="#p1-exhibition">Exhibition views</a>
+        <a href="#p1-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p1-overview">
+          <figure>
+            <div class="FakeImage PlaceholderA tall">Large image</div>
+            <figcaption class="Caption">Wall with removed posters, afternoon light, north side of the block. From the first walk of the project.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p1-text">
+          <p>The work begins with small surfaces that have already been edited by weather, hands, cleaning, pressure and repetition. Nothing is staged. The camera follows what remains after the public message has lost its original use.</p>
+          <p>The project treats the street as a printed page that has been overwritten many times. The image is not evidence of an event, but evidence of contact.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p1-images">
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Image pair A</div>
+            <figcaption class="Caption">A repaired corner, tape line visible.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Image pair B</div>
+            <figcaption class="Caption">Trace of a sign removed from metal.</figcaption>
+          </figure>
+        </section>
+
+        <p class="Caption is-standalone">The two images were printed at different sizes in the first presentation, so the viewer had to adjust distance while moving through the room.</p>
+
+        <section class="ImageTextBlock">
+          <figure>
+            <div class="FakeImage PlaceholderB medium">Image left</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The image on the left was kept nearly empty. It works as a pause in the sequence, a surface where the project stops describing and begins to listen.</p>
+            <p>The captions are short because the project does not want to solve the image. They mark location, time and the condition under which the photograph was made.</p>
+          </div>
+        </section>
+
+        <section class="ImageBlock">
+          <figure>
+            <div class="FakeImage PlaceholderA tall">Full width image</div>
+            <figcaption class="Caption">Street panel, rain after cleaning, detail from the central sequence.</figcaption>
+          </figure>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Digital photographs, text fragments, inkjet prints</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2026</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Paris, Marseille, Rotterdam</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>Research assistance by studio archive</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Independent project room, Paris</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>12 prints, variable dimensions, wall text, folded index sheet</div>
+          </div>
+        </section>
+
+        <section class="ProcessImageBlock" id="p1-process">
+          <figure>
+            <div class="FakeImage PlaceholderC small">Process image</div>
+          </figure>
+          <div>
+            <p class="Caption">Working contact sheet with rejected frames, notes on scale and distance, first edit.</p>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p1-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Exhibition view</div>
+          </figure>
+          <div>
+            <p>In the exhibition, the images were not hung as a grid. They were placed as interruptions, so the visitor moved from surface to surface rather than from picture to picture.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          The street does not keep memory as a monument. It keeps memory as residue.
+        </section>
+      </div>
+    </article>
+
+    <article class="ProjectPage" id="project-2">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2025</div>
+        <h2 class="ProjectTitle">Room for a Rehearsal</h2>
+        <p class="ProjectIntro">A video installation built from repeated gestures, temporary walls and the voice of someone giving instructions off camera.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p2-overview">Overview</a>
+        <a href="#p2-images">Images</a>
+        <a href="#p2-process">Process</a>
+        <a href="#p2-exhibition">Exhibition views</a>
+        <a href="#p2-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p2-overview">
+          <figure>
+            <div class="FakeImage PlaceholderB tall">Video still</div>
+            <figcaption class="Caption">Still from single-channel video, rehearsal room, 18 minutes.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p2-text">
+          <p>The project follows a group of performers before the event begins. The work is interested in the time before the official image, when bodies are adjusting, waiting, repeating and missing cues.</p>
+          <p>The room is treated as a script. Tape marks, chairs, cables and unfinished walls become part of the score.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p2-images">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Still A</div>
+            <figcaption class="Caption">Hand marking the floor line.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Still B</div>
+            <figcaption class="Caption">Empty chair after the second take.</figcaption>
+          </figure>
+        </section>
+
+        <section class="ImageTextBlock is-reverse">
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Installation fragment</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The video is not projected as a cinema image. It is placed low in the room, close to the floor, so the visitor stands almost inside the rehearsal space.</p>
+            <p>Sound leaks from a small speaker. The voice is present, but never becomes an authority.</p>
+          </div>
+        </section>
+
+        <section class="ImageBlock">
+          <figure>
+            <div class="FakeImage PlaceholderB tall">Full screen still</div>
+            <figcaption class="Caption">End of rehearsal sequence. The performers leave the frame before the cut.</figcaption>
+          </figure>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Single-channel video, installation, sound</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2025</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Brussels</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>Performers, sound recordist, installation assistant</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Temporary screening room, Brussels</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>18 min video, monitor, speaker, temporary partition</div>
+          </div>
+        </section>
+
+        <section class="ProcessImageBlock" id="p2-process">
+          <figure>
+            <div class="FakeImage PlaceholderC small">Process note</div>
+          </figure>
+          <div>
+            <p class="Caption">Floor plan with tape positions and sound direction. The diagram was kept as part of the installation.</p>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p2-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Exhibition view</div>
+          </figure>
+          <div>
+            <p>The room was kept half finished. The installation used temporary construction as a visible condition of the work.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          The rehearsal is not preparation for the work. The rehearsal is the work.
+        </section>
+      </div>
+    </article>
+
+    <article class="ProjectPage" id="project-3">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2024</div>
+        <h2 class="ProjectTitle">Notes Before the Image</h2>
+        <p class="ProjectIntro">A text-led project made from working notes, unfinished captions, contact sheets and fragments that stayed outside the final image.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p3-overview">Overview</a>
+        <a href="#p3-images">Images</a>
+        <a href="#p3-process">Process</a>
+        <a href="#p3-exhibition">Exhibition views</a>
+        <a href="#p3-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p3-overview">
+          <figure>
+            <div class="FakeImage PlaceholderC tall">Scanned page</div>
+            <figcaption class="Caption">Notebook page, pencil, crossed-out sequence title.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p3-text">
+          <p>This project reverses the usual order of the archive. The note comes first. The image appears later, sometimes only as a possibility.</p>
+          <p>Sentences are treated as working material: cut, repeated, dated, misplaced, returned to the wall.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p3-images">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Contact sheet</div>
+            <figcaption class="Caption">Marked contact sheet, image not selected.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Typed fragment</div>
+            <figcaption class="Caption">Typed fragment printed at the same scale as a photograph.</figcaption>
+          </figure>
+        </section>
+
+        <p class="Caption is-standalone">The work was first shown without frames, with papers pinned directly to the wall.</p>
+
+        <section class="ImageTextBlock">
+          <figure>
+            <div class="FakeImage PlaceholderB medium">Page detail</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The project asks what happens when a caption is written before the photograph exists.</p>
+            <p>Some captions became images. Some images stayed as notes. The final edit keeps both conditions visible.</p>
+          </div>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Typed text, scanned notes, photographs, wall installation</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2024</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Studio archive</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>None</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Reading room presentation</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>42 printed fragments, table, wall pins, index cards</div>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p3-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Reading table</div>
+          </figure>
+          <div>
+            <p>The exhibition was arranged as a reading table with a wall sequence behind it. Visitors could read the work before looking at it as an image sequence.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          The note is not background. It is the first form of the work.
+        </section>
+      </div>
+    </article>
+
+    <article class="ProjectPage" id="project-4">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2023</div>
+        <h2 class="ProjectTitle">Temporary Architecture for One Afternoon</h2>
+        <p class="ProjectIntro">A temporary installation built from found supports, printed panels and a short public action documented as a changing structure.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p4-overview">Overview</a>
+        <a href="#p4-images">Images</a>
+        <a href="#p4-process">Process</a>
+        <a href="#p4-exhibition">Exhibition views</a>
+        <a href="#p4-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p4-overview">
+          <figure>
+            <div class="FakeImage PlaceholderD tall">Installation image</div>
+            <figcaption class="Caption">Temporary structure installed for one afternoon, before dismantling.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p4-text">
+          <p>The work existed for less than six hours. It was built from objects that had already served another purpose: display boards, metal supports, clamps and folded paper.</p>
+          <p>The installation was not designed to last. Its form came from the pressure of assembly, public movement and the need to disappear before evening.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p4-images">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Panel detail</div>
+            <figcaption class="Caption">Printed panel fixed with visible clamps.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderB medium">Public action</div>
+            <figcaption class="Caption">Visitor passing behind the structure.</figcaption>
+          </figure>
+        </section>
+
+        <section class="ImageTextBlock is-reverse">
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Side view</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The side view became more important than the front view. From the side, the construction looked unfinished and exposed its method.</p>
+            <p>The project keeps this fragility as part of the final presentation.</p>
+          </div>
+        </section>
+
+        <section class="ImageBlock">
+          <figure>
+            <div class="FakeImage PlaceholderD tall">Final image</div>
+            <figcaption class="Caption">Last image before the work was taken down.</figcaption>
+          </figure>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Installation, public action, photographic documentation</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2023</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Outdoor passage, Lyon</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>Two assistants for assembly</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Public programme, Lyon</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>Wood, metal supports, clamps, printed paper, rope</div>
+          </div>
+        </section>
+
+        <section class="ProcessImageBlock" id="p4-process">
+          <figure>
+            <div class="FakeImage PlaceholderA small">Assembly sketch</div>
+          </figure>
+          <div>
+            <p class="Caption">Assembly sketch with dimensions, later corrected during installation.</p>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p4-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderB medium">Documentation wall</div>
+          </figure>
+          <div>
+            <p>In later presentations, the work appeared only through photographs, notes and remaining material fragments.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          The structure was temporary, but the method remained visible.
+        </section>
+      </div>
+    </article>
+
+    <article class="ProjectPage" id="project-5">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2022</div>
+        <h2 class="ProjectTitle">Inventory of a Borrowed Room</h2>
+        <p class="ProjectIntro">A room archive made from shelves, documents, light, dust and objects left without labels.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p5-overview">Overview</a>
+        <a href="#p5-images">Images</a>
+        <a href="#p5-process">Process</a>
+        <a href="#p5-exhibition">Exhibition views</a>
+        <a href="#p5-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p5-overview">
+          <figure>
+            <div class="FakeImage PlaceholderA tall">Room image</div>
+            <figcaption class="Caption">Borrowed room before sorting. North wall, natural light.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p5-text">
+          <p>The project began with a room that was not empty and not in use. The objects inside it belonged to several people, several years and several unfinished plans.</p>
+          <p>Instead of cleaning the room, the work made an inventory of its hesitation.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p5-images">
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Shelf A</div>
+            <figcaption class="Caption">Shelf with duplicated labels.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Object B</div>
+            <figcaption class="Caption">Object without owner, placed on paper.</figcaption>
+          </figure>
+        </section>
+
+        <section class="ImageTextBlock">
+          <figure>
+            <div class="FakeImage PlaceholderB medium">Table view</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The inventory did not try to restore order. It kept uncertainty as a category.</p>
+            <p>Items were grouped by condition: folded, broken, repeated, waiting, unread, borrowed, returned.</p>
+          </div>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Archive installation, photographs, printed inventory</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2022</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Private room, Antwerp</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>Archivist consultation</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Small archive exhibition, Antwerp</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>Objects, shelves, printed labels, inventory booklet</div>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p5-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Exhibition view</div>
+          </figure>
+          <div>
+            <p>The exhibition kept the room logic intact. Visitors moved from object groups to printed notes and back again.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          An archive can begin before anything is understood.
+        </section>
+      </div>
+    </article>
+
+    <article class="ProjectPage" id="project-6">
+      <header class="ProjectHero">
+        <div class="ProjectKicker">Project / 2021</div>
+        <h2 class="ProjectTitle">A Film Without the Finished Scene</h2>
+        <p class="ProjectIntro">A moving image work presented through fragments, subtitles, stills and production notes rather than a completed narrative.</p>
+      </header>
+
+      <nav class="InternalLinks">
+        <a href="#p6-overview">Overview</a>
+        <a href="#p6-images">Images</a>
+        <a href="#p6-process">Process</a>
+        <a href="#p6-exhibition">Exhibition views</a>
+        <a href="#p6-text">Text</a>
+      </nav>
+
+      <div class="ProjectFlow">
+        <section class="ImageBlock" id="p6-overview">
+          <figure>
+            <div class="FakeImage PlaceholderB tall">Film still</div>
+            <figcaption class="Caption">Still from unfinished scene, frame 04.</figcaption>
+          </figure>
+        </section>
+
+        <section class="TextBlock" id="p6-text">
+          <p>The project is built around a scene that was planned, rehearsed, shot several times and never completed. Instead of hiding this failure, the work places it at the centre.</p>
+          <p>The final form combines video fragments, subtitles, still photographs and production notes.</p>
+        </section>
+
+        <section class="TwoImageBlock" id="p6-images">
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Still A</div>
+            <figcaption class="Caption">Actor entering before the camera was ready.</figcaption>
+          </figure>
+          <figure>
+            <div class="FakeImage PlaceholderC medium">Subtitle card</div>
+            <figcaption class="Caption">Subtitle without corresponding spoken line.</figcaption>
+          </figure>
+        </section>
+
+        <p class="Caption is-standalone">The film was edited as a set of attempts rather than a sequence of completed scenes.</p>
+
+        <section class="ImageTextBlock is-reverse">
+          <figure>
+            <div class="FakeImage PlaceholderA medium">Script page</div>
+          </figure>
+          <div class="ImageTextBlockText">
+            <p>The script pages were shown beside the moving image, so the viewer could compare instruction, action and interruption.</p>
+            <p>The missing scene becomes a structure for reading everything around it.</p>
+          </div>
+        </section>
+
+        <section class="MetadataBlock">
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Medium</div>
+            <div>Video fragments, subtitles, photographic stills, text</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Year</div>
+            <div>2021</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Location</div>
+            <div>Lisbon</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Collaborators</div>
+            <div>Camera, sound, two performers</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Shown at</div>
+            <div>Screening and publication programme</div>
+          </div>
+          <div class="MetadataRow">
+            <div class="MetadataLabel">Materials / format</div>
+            <div>9 min loop, printed script, still images, wall subtitles</div>
+          </div>
+        </section>
+
+        <section class="ProcessImageBlock" id="p6-process">
+          <figure>
+            <div class="FakeImage PlaceholderC small">Editing timeline</div>
+          </figure>
+          <div>
+            <p class="Caption">Editing timeline with gaps left visible. The gaps were later translated into wall text.</p>
+          </div>
+        </section>
+
+        <section class="ExhibitionViewBlock" id="p6-exhibition">
+          <figure>
+            <div class="FakeImage PlaceholderD medium">Screening view</div>
+          </figure>
+          <div>
+            <p>The projection was placed opposite the script fragments. The room made the unfinished scene readable as a spatial arrangement.</p>
+          </div>
+        </section>
+
+        <section class="NoteBlock">
+          The missing scene became the clearest part of the film.
+        </section>
+      </div>
+    </article>
+
+    <section class="ProjectPage" id="press">
+      <div class="SectionHead">
+        <div class="SectionLabel">Press</div>
+        <h2 class="SectionTitle">Selected mentions</h2>
+      </div>
+      <div class="TextBlock is-wide">
+        <p>Placeholder press entry, magazine name, 2026. Interview about archive-based practice and the role of unfinished material.</p>
+        <p>Placeholder review, online journal, 2025. Exhibition note on the relation between documents, rooms and public gestures.</p>
+      </div>
+    </section>
+
+    <section class="ProjectPage" id="about">
+      <div class="SectionHead">
+        <div class="SectionLabel">About / Contact</div>
+        <h2 class="SectionTitle">Studio information</h2>
+      </div>
+      <div class="TextBlock is-wide">
+        <p>Artist Name lives and works between several cities. The practice moves between photography, video, text, installation and archive-based research.</p>
+        <p>Contact: studio@example.com</p>
+        <p>Instagram: @artistarchive</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="Footer">
+    <div class="FooterInner">
+      <p>Artist Archive. Project-based website template. HTML and CSS in one file.</p>
+      <p>All project content is placeholder content and can be edited directly in the HTML.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+```
